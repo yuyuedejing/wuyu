@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- 姓名：吴宇 | 学号：24001010921 | 时间：2026-11-23 | 大模型：腾讯混元 Hy -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>科技资讯门户 · AI 聊天助手</title>
+<link rel="stylesheet" href="css/WuYu_style.css">
+<link rel="stylesheet" href="css/WuYu_chat.css">
+</head>
+<body>
+<div class="WuYu_wrap">
+  <header class="WuYu_header">
+    <div>
+      <h1 class="WuYu_headerTitle">AI 聊天助手</h1>
+      <p class="WuYu_headerSub">前端 → 后端 /api/chat 代理 → 硅基流动大模型（deepseek-ai/DeepSeek-V4-Flash）</p>
+    </div>
+    <a class="WuYu_backLink" href="index.html">返回首页</a>
+  </header>
+
+  <section class="WuYu_card">
+    <div class="WuYu_apiBox">
+      <span class="WuYu_apiLabel">后端接口（API Key 保存在 backend/.env，由后端代理转发，前端不接触密钥）</span>
+      <a class="WuYu_apiUrl" id="WuYu_apiUrl" href="#">POST /api/chat</a>
+    </div>
+
+    <h2 class="WuYu_cardTitle">与 DeepSeek 对话</h2>
+    <div class="WuYu_chatWindow" id="WuYu_chatWindow">
+      <div class="WuYu_chatEmpty">发送一条消息开始对话，多轮上下文会一并发送给大模型；<br>发送与接收的数据会同步打印到浏览器控制台（F12 查看）</div>
+    </div>
+    <div class="WuYu_chatStatus" id="WuYu_chatStatus"></div>
+    <div class="WuYu_chatForm">
+      <textarea class="WuYu_chatInput" id="WuYu_chatInput" rows="3" placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea>
+      <div class="WuYu_chatActions">
+        <button class="WuYu_btn" id="WuYu_sendBtn" type="button">发送</button>
+        <button class="WuYu_btn WuYu_btnGhost" id="WuYu_clearBtn" type="button">清空会话</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="WuYu_card">
+    <h2 class="WuYu_cardTitle">最近一次交互数据（同时输出到浏览器控制台）</h2>
+    <div class="WuYu_jsonLabel">发送给大模型的数据：</div>
+    <div class="WuYu_jsonBox" id="WuYu_sentJsonBox">（暂无，发送消息后显示）</div>
+    <div class="WuYu_jsonLabel">从大模型接收到的数据：</div>
+    <div class="WuYu_jsonBox" id="WuYu_recvJsonBox">（暂无，发送消息后显示）</div>
+  </section>
+
+  <footer class="WuYu_footer">吴宇 · 24001010921 · 大模型：腾讯混元 Hy · 后端端口 8325</footer>
+</div>
+<script src="js/WuYu_chat.js"></script>
+</body>
+</html>

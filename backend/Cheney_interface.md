@@ -118,3 +118,51 @@
 }
 ```
 失败时 `code` 为 1，`msg` 为具体错误，`data` 为 `{}`。
+
+---
+
+## 记录 4 · 修改时间：2026-11-23 14:00
+
+| 项目 | 内容 |
+| --- | --- |
+| **接口路径** | `/api/chat` |
+| **HTTP 方法** | `POST` |
+| **功能** | AI 聊天代理：后端接收前端对话消息，转发到硅基流动大模型 `deepseek-ai/DeepSeek-V4-Flash`，返回模型回复；API Key 仅从 `backend/.env` 读取（`SILICONFLOW_API_KEY`），不会出现在代码、记录文件或前端页面中 |
+
+**请求参数（含示例）**
+
+```json
+{
+  "WuYu_messages": [
+    { "role": "system", "content": "你是一个有用的助手" },
+    { "role": "user", "content": "你好，请介绍一下你自己" }
+  ]
+}
+```
+`Content-Type: application/json`；`WuYu_messages` 为多轮对话数组，`role` 取值 `system / user / assistant`。
+
+**响应格式（含 JSON 示例）**
+
+成功：
+```json
+{
+  "code": 0,
+  "msg": "对话成功",
+  "data": {
+    "WuYu_reply": "你好！我是一个 AI 助手……",
+    "WuYu_model": "deepseek-ai/DeepSeek-V4-Flash",
+    "WuYu_sentToModel": { "model": "deepseek-ai/DeepSeek-V4-Flash", "messages": [ ... ], "stream": false },
+    "WuYu_receivedFromModel": { "id": " ... ", "choices": [ { "message": { "role": "assistant", "content": " ... " } } ], "usage": { ... } }
+  }
+}
+```
+`WuYu_sentToModel` 是实际发送给大模型的请求体，`WuYu_receivedFromModel` 是大模型返回的原始数据；前端把这两项 `console.log` 到浏览器控制台（教师要求），页面同时展示。后端 Node 控制台也会打印这两份数据。
+
+失败（消息为空 / 格式错误 / 密钥缺失 / 调用超时或异常）：
+```json
+{
+  "code": 1,
+  "msg": "大模型接口调用失败：……",
+  "data": {}
+}
+```

@@ -1,0 +1,94 @@
+/* 姓名：吴宇 | 学号：24001010921 | 时间：2026-11-23 | 大模型：腾讯混元 Hy */
+/* AI 聊天页面专用样式，通用样式见 WuYu_style.css */
+
+.WuYu_chatWindow {
+  height: 400px;
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.WuYu_chatEmpty {
+  color: #94a3b8;
+  text-align: center;
+  margin: auto;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.WuYu_bubbleRow { display: flex; }
+.WuYu_bubbleRowUser { justify-content: flex-end; }
+.WuYu_bubbleRowBot { justify-content: flex-start; }
+
+.WuYu_bubbleUser {
+  max-width: 78%;
+  padding: 10px 16px;
+  border-radius: 14px 14px 4px 14px;
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.WuYu_bubbleBot {
+  max-width: 78%;
+  padding: 10px 16px;
+  border-radius: 14px 14px 14px 4px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.WuYu_chatStatus { margin-top: 12px; font-size: 14px; min-height: 22px; }
+.WuYu_chatThinking { color: #b45309; }
+.WuYu_chatOk { color: #15803d; }
+.WuYu_chatError { color: #b91c1c; }
+
+.WuYu_chatForm { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+
+.WuYu_chatInput {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 72px;
+  outline: none;
+}
+
+.WuYu_chatInput:focus { border-color: #2563eb; box-shadow: 0 0 0 3px #dbeafe; }
+
+.WuYu_chatActions { display: flex; gap: 12px; }
+
+.WuYu_btn:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.WuYu_btnGhost {
+  background: #fff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.WuYu_btnGhost:hover { background: #eff6ff; }
+
+.WuYu_jsonLabel {
+  font-size: 13px;
+  color: #475569;
+  font-weight: 700;
+  margin: 14px 0 6px;
+}
+
+.WuYu_jsonLabel:first-of-type { margin-top: 0; }

@@ -85,3 +85,22 @@
 - 新增根目录 `SKILL.md`（YAML frontmatter：name / description + 项目结构、接口、启动方式、Pages 说明）；`readme.md` 追加「GitHub Skill 仓库与在线页面」章节。
 - 恢复 `.gitignore` 中 `.workbuddy/` 排除行与 `docs/index.html`，确保含数据库密码的本地日志不会推到公开仓库。
 - 提交并推送到 `main` 分支；GitHub Pages 由仓库 Settings → Pages 开启（Branch `main`、Folder `/docs`）。
+
+---
+
+## 记录 9 · 时间：2026-11-23 13:58 | 大模型名称：腾讯混元 Hy
+
+**提示词全文（阶段 8 · 创建 AI 聊天页面）：**
+
+> 创建AI聊天页面。
+> Api-key：sk-****（明文仅写入 `backend/.env`，已 gitignore，禁止出现在代码与记录文件中）
+> curl --request POST --url https://api.siliconflow.cn/v1/chat/completions -H "Content-Type: application/json" -H "Authorization: Bearer <API_KEY>" -d '{"model": "deepseek-ai/DeepSeek-V4-Flash", "messages": [{"role": "system", "content": "你是一个有用的助手"}, {"role": "user", "content": "你好，请介绍一下你自己"}]}'
+> 在控制台里输出发送给大模型的数据和从大模型接收到的数据。
+
+**执行结果（追加记录）：**
+
+- 新建 `frontend/chat.html` + `frontend/css/WuYu_chat.css` + `frontend/js/WuYu_chat.js`，支持多轮对话、Enter 发送、清空会话；首页 `frontend/index.html` 追加第 04 个导航入口。
+- 新建 `backend/controllers/WuYu_chatController.js`，在 `backend/routes/WuYu_api.js` 注册 `POST /api/chat`；遵循 RESTful + MVC、统一响应 `{ code, msg, data }`、`WuYu_` 命名前缀、文件头注释块。
+- **架构选择**：前端不直连大模型，改由后端代理。API Key 存 `backend/.env`（`SILICONFLOW_API_KEY` / `SILICONFLOW_BASE_URL` / `SILICONFLOW_MODEL`），不进入代码、不进入公开仓库，避免密钥泄露。
+- 响应 `data` 中带 `WuYu_sentToModel`（实际发给大模型的请求体）与 `WuYu_receivedFromModel`（大模型原始返回），前端用 `console.log` 打印到浏览器控制台，页面同时以 JSON 框展示；后端 Node 控制台也同步打印这两份数据。
+- 追加 `backend/Cheney_interface.md` 记录 4（请求/响应示例）；本次未改动数据库，三份记录文件仅按要求追加。
