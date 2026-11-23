@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- 姓名：吴宇 | 学号：24001010921 | 时间：2026-11-23 | 大模型：腾讯混元 Hy -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>科技资讯门户 · 知识库问答（RAG）</title>
+<link rel="stylesheet" href="css/WuYu_style.css">
+<link rel="stylesheet" href="css/WuYu_knowledge.css">
+</head>
+<body>
+<div class="WuYu_wrap">
+  <header class="WuYu_header">
+    <div>
+      <h1 class="WuYu_headerTitle">知识库问答（RAG）</h1>
+      <p class="WuYu_headerSub">上传本地文档 → 解析分块 → 向量化入库（bge-large-zh-v1.5）→ 检索 Top-3 → DeepSeek 生成回答</p>
+    </div>
+    <a class="WuYu_backLink" href="index.html">返回首页</a>
+  </header>
+
+  <section class="WuYu_card">
+    <div class="WuYu_apiBox">
+      <span class="WuYu_apiLabel">后端接口（支持 txt / md / doc / docx / ppt / pptx / pdf，单文件 ≤ 20MB）</span>
+      <a class="WuYu_apiUrl" id="WuYu_apiUrl1" href="#">POST /api/kb/upload</a>
+      <a class="WuYu_apiUrl WuYu_apiUrlSub" id="WuYu_apiUrl2" href="#">GET /api/kb/list · POST /api/kb/delete · POST /api/kb/chat</a>
+    </div>
+
+    <h2 class="WuYu_cardTitle">① 知识库文件上传</h2>
+    <div class="WuYu_kbUploadRow">
+      <input class="WuYu_kbFileInput" type="file" id="WuYu_kbFileInput"
+        accept=".txt,.md,.doc,.docx,.ppt,.pptx,.pdf">
+      <button class="WuYu_btn" id="WuYu_kbUploadBtn" type="button">上传并构建知识库</button>
+    </div>
+    <div class="WuYu_msg" id="WuYu_kbUploadMsg"></div>
+  </section>
+
+  <section class="WuYu_card">
+    <h2 class="WuYu_cardTitle">② 知识库管理</h2>
+    <div class="WuYu_kbToolbar">
+      <span class="WuYu_kbCount" id="WuYu_kbCount">共 0 个文件</span>
+      <button class="WuYu_btn WuYu_btnGhost" id="WuYu_kbRefreshBtn" type="button">刷新列表</button>
+    </div>
+    <table class="WuYu_kbTable">
+      <thead>
+        <tr><th>ID</th><th>文件名</th><th>类型</th><th>大小</th><th>分块</th><th>字符数</th><th>上传时间</th><th>操作</th></tr>
+      </thead>
+      <tbody id="WuYu_kbTableBody"></tbody>
+    </table>
+    <div class="WuYu_loading" id="WuYu_kbLoading">加载中…</div>
+  </section>
+
+  <section class="WuYu_card">
+    <h2 class="WuYu_cardTitle">③ 基于知识库的问答</h2>
+    <div class="WuYu_kbAskRow">
+      <textarea class="WuYu_kbQuestion" id="WuYu_kbQuestion" rows="3" placeholder="输入问题，Enter 发送，Shift+Enter 换行（回答基于知识库检索结果）"></textarea>
+      <div class="WuYu_kbAskActions">
+        <button class="WuYu_btn" id="WuYu_kbAskBtn" type="button">提问</button>
+      </div>
+    </div>
+    <div class="WuYu_msg" id="WuYu_kbAskMsg"></div>
+    <div class="WuYu_kbAnswer" id="WuYu_kbAnswer">（暂无回答，提问后显示）</div>
+    <div class="WuYu_kbHits" id="WuYu_kbHits"></div>
+  </section>
+
+  <section class="WuYu_card">
+    <h2 class="WuYu_cardTitle">④ 最近一次问答交互数据（同步输出到浏览器控制台）</h2>
+    <div class="WuYu_jsonLabel">发送给大模型的数据（检索片段 + 问题拼接后的完整请求）：</div>
+    <div class="WuYu_jsonBox" id="WuYu_kbSentJsonBox">（暂无）</div>
+    <div class="WuYu_jsonLabel">从大模型接收到的数据：</div>
+    <div class="WuYu_jsonBox" id="WuYu_kbRecvJsonBox">（暂无）</div>
+  </section>
+
+  <footer class="WuYu_footer">吴宇 · 24001010921 · 大模型：腾讯混元 Hy · 后端端口 8325</footer>
+</div>
+<script src="js/WuYu_knowledge.js"></script>
+</body>
+</html>

@@ -166,3 +166,101 @@
   "data": {}
 }
 ```
+
+---
+
+## 记录 5 · 修改时间：2026-11-23 14:55
+
+| 项目 | 内容 |
+| --- | --- |
+| **接口路径** | `/api/kb/upload` |
+| **HTTP 方法** | `POST`（multipart/form-data） |
+| **功能** | 知识库文件上传：接收本地文件（txt/md/doc/docx/ppt/pptx/pdf，≤20MB），解析为纯文本、分块（约 420 字/块）、调用 `BAAI/bge-large-zh-v1.5` 向量化，事务写入 `WuYu_kb_files` 与 `WuYu_kb_chunks` |
+
+**请求参数**：表单字段 `WuYu_file`（文件）。`curl -F "WuYu_file=@xxx.docx" http://localhost:8325/api/kb/upload`
+
+**响应格式（含 JSON 示例）**
+
+成功：
+```json
+{
+  "code": 0,
+  "msg": "知识库文件上传并构建成功",
+  "data": {
+    "WuYu_file_id": 2,
+    "WuYu_file_name": "WuYu_kb_product_faq.docx",
+    "WuYu_file_type": "docx",
+    "WuYu_file_size": 2645,
+    "WuYu_chunk_count": 5,
+    "WuYu_char_count": 1430
+  }
+}
+```
+失败（类型不支持 / 解析失败 / 文本过少 / 向量化失败）：`code=2` 或 `1`，`msg` 为具体原因。
+
+---
+
+## 记录 6 · 修改时间：2026-11-23 14:55
+
+| 项目 | 内容 |
+| --- | --- |
+| **接口路径** | `/api/kb/list` |
+| **HTTP 方法** | `GET` |
+| **功能** | 知识库文件列表（含分块数、字符数、上传时间），按 ID 倒序 |
+
+**请求参数**：无。
+
+**响应格式**：`data.WuYu_list` 为文件数组（`WuYu_id / WuYu_file_name / WuYu_file_type / WuYu_file_size / WuYu_chunk_count / WuYu_char_count / WuYu_create_time`），`data.WuYu_total` 为总数。
+
+---
+
+## 记录 7 · 修改时间：2026-11-23 14:55
+
+| 项目 | 内容 |
+| --- | --- |
+| **接口路径** | `/api/kb/delete` |
+| **HTTP 方法** | `POST` |
+| **功能** | 删除指定知识库文件及其全部分块（事务） |
+
+**请求参数**
+```json
+{ "WuYu_file_id": 3 }
+```
+
+**响应格式**：成功 `{"code":0,"msg":"知识库文件已删除","data":{"WuYu_file_id":3}}`；文件不存在或参数为空时 `code=2`。
+
+---
+
+## 记录 8 · 修改时间：2026-11-23 14:55
+
+| 项目 | 内容 |
+| --- | --- |
+| **接口路径** | `/api/kb/chat` |
+| **HTTP 方法** | `POST` |
+| **功能** | 基于知识库的 RAG 问答：问题向量化 → 与全部分块计算余弦相似度 → 取 Top-3 片段作为参考资料 → 调用 `deepseek-ai/DeepSeek-V4-Flash` 生成回答；知识库无相关内容时回复"知识库中暂无相关信息" |
+
+**请求参数**
+```json
+{ "WuYu_question": "云屿智能台灯无法开机，应该怎么处理？" }
+```
+
+**响应格式（含 JSON 示例）**
+
+成功：
+```json
+{
+  "code": 0,
+  "msg": "知识库问答成功",
+  "data": {
+    "WuYu_question": "……",
+    "WuYu_reply": "根据云屿智能台灯的使用说明……",
+    "WuYu_model": "deepseek-ai/DeepSeek-V4-Flash",
+    "WuYu_retrieved": [
+      { "WuYu_file_name": "WuYu_kb_campus_service.txt", "WuYu_chunk_index": 4, "WuYu_content": "……", "WuYu_score": 0.7339 }
+    ],
+    "WuYu_sentToModel": { "model": "deepseek-ai/DeepSeek-V4-Flash", "messages": [ system：知识库客服提示词, user：参考资料+问题 ], "stream": false },
+    "WuYu_receivedFromModel": { "choices": [ { "message": { "role": "assistant", "content": "……" } } ], "usage": { ... } }
+  }
+}
+```
+`WuYu_sentToModel` / `WuYu_receivedFromModel` 由前端 `console.log` 输出到浏览器控制台（教师要求），页面 JSON 框同步展示；后端 Node 控制台同样打印。知识库为空或问题为空时 `code=2`。

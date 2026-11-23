@@ -75,4 +75,35 @@ INSERT INTO WuYu_gallery
 
 ---
 
-> 重建方式：按顺序执行以上 5 个 SQL 代码块即可（本机已用同一份 SQL 实际执行验证）。
+## 第 6 次执行 · 2026-11-23 14:50 · 创建知识库文件表与分块向量表（RAG）
+
+```sql
+USE WuYu_portal;
+
+CREATE TABLE IF NOT EXISTS WuYu_kb_files (
+  WuYu_id           INT UNSIGNED  NOT NULL AUTO_INCREMENT COMMENT '知识库文件主键',
+  WuYu_file_name    VARCHAR(200)  NOT NULL COMMENT '原始文件名',
+  WuYu_file_type    VARCHAR(16)   NOT NULL COMMENT '文件类型（txt/md/docx/doc/pptx/ppt/pdf）',
+  WuYu_file_size    INT UNSIGNED  NOT NULL COMMENT '文件大小（字节）',
+  WuYu_chunk_count  INT UNSIGNED  NOT NULL DEFAULT 0 COMMENT '分块数量',
+  WuYu_char_count   INT UNSIGNED  NOT NULL DEFAULT 0 COMMENT '解析出的字符数',
+  WuYu_create_time  DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '上传时间',
+  PRIMARY KEY (WuYu_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='知识库文件表';
+
+CREATE TABLE IF NOT EXISTS WuYu_kb_chunks (
+  WuYu_id          INT UNSIGNED  NOT NULL AUTO_INCREMENT COMMENT '分块主键',
+  WuYu_file_id     INT UNSIGNED  NOT NULL COMMENT '所属知识库文件ID（WuYu_kb_files.WuYu_id）',
+  WuYu_chunk_index INT UNSIGNED  NOT NULL COMMENT '块序号（从 0 开始）',
+  WuYu_content     TEXT          NOT NULL COMMENT '块文本内容',
+  WuYu_embedding   LONGTEXT      NOT NULL COMMENT '向量（JSON 数组，BAAI/bge-large-zh-v1.5，1024 维）',
+  PRIMARY KEY (WuYu_id),
+  KEY WuYu_idx_file (WuYu_file_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='知识库分块向量表';
+```
+
+> 说明：知识库内容随文件上传动态写入（分块与向量），无需预置 INSERT 测试数据；上传接口会为每个文件写入 `WuYu_kb_files` 一行与 `WuYu_kb_chunks` 若干行。
+
+---
+
+> 重建方式：按顺序执行以上 6 个 SQL 代码块即可（本机已用同一份 SQL 实际执行验证）。

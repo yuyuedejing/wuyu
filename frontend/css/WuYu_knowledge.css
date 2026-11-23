@@ -1,0 +1,120 @@
+/* 姓名：吴宇 | 学号：24001010921 | 时间：2026-11-23 | 大模型：腾讯混元 Hy */
+/* 知识库问答（RAG）页面专用样式，通用样式见 WuYu_style.css */
+
+.WuYu_apiUrlSub {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.WuYu_kbUploadRow { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+.WuYu_kbFileInput {
+  flex: 1 1 320px;
+  padding: 9px 12px;
+  border: 1px dashed #94a3b8;
+  border-radius: 10px;
+  background: #f8fafc;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.WuYu_kbFileInput::file-selector-button {
+  margin-right: 12px;
+  padding: 7px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.WuYu_kbToolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
+
+.WuYu_kbCount { font-size: 14px; color: #475569; font-weight: 600; }
+
+.WuYu_kbTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.WuYu_kbTable th, .WuYu_kbTable td {
+  border: 1px solid #e2e8f0;
+  padding: 9px 12px;
+  text-align: left;
+  word-break: break-all;
+}
+
+.WuYu_kbTable th { background: #f1f5fb; color: #1b2f6b; font-weight: 700; white-space: nowrap; }
+
+.WuYu_kbDelBtn {
+  padding: 5px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.WuYu_kbDelBtn:hover { background: #fecaca; }
+
+.WuYu_kbAskRow { display: flex; flex-direction: column; gap: 12px; }
+
+.WuYu_kbQuestion {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 70px;
+  outline: none;
+}
+
+.WuYu_kbQuestion:focus { border-color: #2563eb; box-shadow: 0 0 0 3px #dbeafe; }
+
+.WuYu_kbAskActions { display: flex; gap: 12px; }
+
+.WuYu_kbAnswer {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 56px;
+}
+
+.WuYu_kbHits { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+.WuYu_kbHit {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+  font-size: 13.5px;
+  color: #334155;
+  line-height: 1.7;
+}
+
+.WuYu_kbHitTitle { font-weight: 700; color: #1d4ed8; display: block; margin-bottom: 4px; }
+
+.WuYu_jsonLabel {
+  font-size: 13px;
+  color: #475569;
+  font-weight: 700;
+  margin: 14px 0 6px;
+}
+
+.WuYu_jsonLabel:first-of-type { margin-top: 0; }

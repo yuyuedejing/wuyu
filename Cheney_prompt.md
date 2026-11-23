@@ -104,3 +104,21 @@
 - **架构选择**：前端不直连大模型，改由后端代理。API Key 存 `backend/.env`（`SILICONFLOW_API_KEY` / `SILICONFLOW_BASE_URL` / `SILICONFLOW_MODEL`），不进入代码、不进入公开仓库，避免密钥泄露。
 - 响应 `data` 中带 `WuYu_sentToModel`（实际发给大模型的请求体）与 `WuYu_receivedFromModel`（大模型原始返回），前端用 `console.log` 打印到浏览器控制台，页面同时以 JSON 框展示；后端 Node 控制台也同步打印这两份数据。
 - 追加 `backend/Cheney_interface.md` 记录 4（请求/响应示例）；本次未改动数据库，三份记录文件仅按要求追加。
+
+---
+
+## 记录 10 · 时间：2026-11-23 14:50 | 大模型名称：腾讯混元 Hy
+
+**提示词全文（阶段 9 · 知识库问答 RAG）：**
+
+> 完成知识库文件上传功能，构建2个知识库文件，完成基于知识库的问答，支持doc和docx，ppt，完成知识库管理（RAG）：基于本地文件（如 PDF/TXT）上传、解析，构建专属自动客服或问答系统，包括知识库文件上传模块。在控制台输出发送给大模型的数据和接受自大模型的数据。
+
+**执行结果（追加记录）：**
+
+- 新建 `frontend/knowledge.html` + `frontend/css/WuYu_knowledge.css` + `frontend/js/WuYu_knowledge.js`：上传（multipart）、知识库列表与删除、问答区（回答 + 命中片段 + 发送/接收 JSON 框）；首页追加第 05 个导航入口。
+- 新建 `backend/controllers/WuYu_kbController.js`，注册四个接口：`POST /api/kb/upload`（multer 接收，≤20MB）、`GET /api/kb/list`、`POST /api/kb/delete`、`POST /api/kb/chat`；全部遵循 RESTful + MVC、统一响应、`WuYu_` 前缀、文件头注释块。
+- 文档解析：txt/md 直读；**docx 用 mammoth、pptx 用 jszip 解包提取 `<a:t>`、pdf 用 pdf-parse**（后端依赖，前端依旧零第三方库）；doc/ppt 老格式做二进制文本兜底提取，失败时提示转存 docx/pptx。
+- RAG 链路：分块约 420 字（实测 embedding 模型 `BAAI/bge-large-zh-v1.5` 输入约 512 token 上限，600 字会被 400 拒绝）→ 批量向量化入库（`WuYu_kb_files` + `WuYu_kb_chunks`，建表 SQL 追加于 `Cheney_database.md` 第 6 次执行）→ 提问时余弦相似度取 Top-3 片段拼 prompt → `DeepSeek-V4-Flash` 生成回答。
+- 控制台输出：问答时前端 `console.log` 打印 `WuYu_sentToModel` / `WuYu_receivedFromModel`，后端 Node 控制台同步打印（教师要求）；上传时后端打印向量化收发统计。
+- 构建 2 个知识库文件：`kb_samples/WuYu_kb_product_faq.docx`（项目客服手册，python zipfile 手写 OOXML 生成，1430 字 5 块）与 `kb_samples/WuYu_kb_campus_service.txt`（云屿智能家居客服知识库，831 字 3 块），生成脚本 `kb_samples/WuYu_make_kb_files.py` 保留。
+- 实测：docx/txt 上传入库成功；问台灯故障命中 txt 片段（Top 相似度 0.7339）回答准确；问项目端口命中 docx 片段（0.7394）回答"8325 + MySQL80"正确；问库外内容正确回复"知识库中暂无相关信息"；删除接口事务清理分块成功。
