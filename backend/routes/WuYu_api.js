@@ -12,6 +12,8 @@ WuYu_router.post('/db/test', WuYu_dbController.WuYu_testConnection);
 WuYu_router.get('/news', WuYu_newsController.WuYu_getNewsList);
 WuYu_router.get('/gallery', WuYu_galleryController.WuYu_getGalleryList);
 WuYu_router.post('/chat', WuYu_chatController.WuYu_chat);
+/* 实验指导书数据流约定的标准路径 /api/ai/chat，与 /api/chat 共用同一控制器 */
+WuYu_router.post('/ai/chat', WuYu_chatController.WuYu_chat);
 WuYu_router.post('/kb/upload', WuYu_kbController.WuYu_uploadMiddleware, WuYu_kbController.WuYu_uploadFile);
 WuYu_router.get('/kb/list', WuYu_kbController.WuYu_listFiles);
 WuYu_router.post('/kb/delete', WuYu_kbController.WuYu_deleteFile);

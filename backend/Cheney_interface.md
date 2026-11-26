@@ -264,3 +264,45 @@
 }
 ```
 `WuYu_sentToModel` / `WuYu_receivedFromModel` 由前端 `console.log` 输出到浏览器控制台（教师要求），页面 JSON 框同步展示；后端 Node 控制台同样打印。知识库为空或问题为空时 `code=2`。
+
+---
+
+## 记录 9 · 修改时间：2026-11-26 14:10
+
+| 项目 | 内容 |
+| --- | --- |
+| **接口路径** | `/api/ai/chat`（新增，实验指导书标准数据流路径） |
+| **HTTP 方法** | `POST` |
+| **功能** | 与 `/api/chat` 完全等价的多轮对话代理，共用 `WuYu_chatController.WuYu_chat`；`frontend/js/WuYu_chat.js` 已切换到此路径。后端从 `.env` 读取 `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL`（经 `config/WuYu_llm.js` 统一读取），转发硅基流动 `/chat/completions` |
+
+**请求参数（含示例）**：同记录 4 的 `WuYu_messages` 多轮对话数组，`role` 为 `system / user / assistant`，历史消息按序累积实现上下文。
+
+```json
+{
+  "WuYu_messages": [
+    { "role": "system", "content": "你是一个有用的助手" },
+    { "role": "user", "content": "我叫吴宇，学号是 24001010921，请记住" },
+    { "role": "assistant", "content": "好的，已记住。" },
+    { "role": "user", "content": "我刚才说我叫什么名字？" }
+  ]
+}
+```
+
+**响应格式（含 JSON 示例）**：同记录 4，成功 `code=0`，`data` 含 `WuYu_reply`、`WuYu_model`、`WuYu_sentToModel`、`WuYu_receivedFromModel`；失败 `code=2/3`。
+
+```json
+{
+  "code": 0,
+  "msg": "对话成功",
+  "data": {
+    "WuYu_reply": "你叫吴宇。",
+    "WuYu_model": "deepseek-ai/DeepSeek-V4-Flash",
+    "WuYu_sentToModel": { "model": "deepseek-ai/DeepSeek-V4-Flash", "messages": [], "stream": false },
+    "WuYu_receivedFromModel": { "choices": [ { "message": { "role": "assistant", "content": "你叫吴宇。" } } ], "usage": { "total_tokens": 70 } }
+  }
+}
+```
+
+`curl` 示例：`curl -X POST http://localhost:8325/api/ai/chat -H "Content-Type: application/json" -d '{"WuYu_messages":[{"role":"user","content":"你好"}]}'`
+
+> 本次同时新增 `backend/config/WuYu_llm.js` 统一 LLM 配置模块，并在 `backend/yuan_interface.md` 建立指导书点名的完整接口清单；本次**未改动数据库表结构**。

@@ -1,13 +1,14 @@
 /* 姓名：吴宇 | 学号：24001010921 | 时间：2026-11-23 | 大模型：腾讯混元 Hy */
 const WuYu_response = require('../config/WuYu_response');
+const WuYu_llmConfig = require('../config/WuYu_llm');
 
-/* POST /api/chat —— 代理转发硅基流动大模型对话接口，API Key 仅从 .env 读取，永不返回给前端 */
+/* POST /api/ai/chat（别名 /api/chat）—— 代理转发硅基流动大模型对话接口，API Key 仅从 .env 读取，永不返回给前端 */
 async function WuYu_chat(WuYu_req, WuYu_res) {
   const WuYu_body = WuYu_req.body || {};
   const WuYu_inMessages = WuYu_body.WuYu_messages;
-  const WuYu_apiKey = process.env.SILICONFLOW_API_KEY || '';
-  const WuYu_baseUrl = (process.env.SILICONFLOW_BASE_URL || 'https://api.siliconflow.cn/v1').replace(/\/+$/, '');
-  const WuYu_model = WuYu_body.WuYu_model || process.env.SILICONFLOW_MODEL || 'deepseek-ai/DeepSeek-V4-Flash';
+  const WuYu_apiKey = WuYu_llmConfig.WuYu_apiKey;
+  const WuYu_baseUrl = WuYu_llmConfig.WuYu_baseUrl;
+  const WuYu_model = WuYu_body.WuYu_model || WuYu_llmConfig.WuYu_model;
 
   if (!Array.isArray(WuYu_inMessages) || WuYu_inMessages.length === 0) {
     return WuYu_response.WuYu_sendFail(WuYu_res, '消息列表 WuYu_messages 不能为空', 2);
@@ -24,7 +25,7 @@ async function WuYu_chat(WuYu_req, WuYu_res) {
   }
 
   if (!WuYu_apiKey) {
-    return WuYu_response.WuYu_sendFail(WuYu_res, '服务器未配置 SILICONFLOW_API_KEY（请检查 backend/.env）', 3);
+    return WuYu_response.WuYu_sendFail(WuYu_res, '服务器未配置 LLM_API_KEY（请检查 backend/.env）', 3);
   }
 
   const WuYu_requestBody = {

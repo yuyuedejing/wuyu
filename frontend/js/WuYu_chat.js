@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const WuYu_apiPath = '/api/chat';
+  const WuYu_apiPath = '/api/ai/chat';
   const WuYu_apiUrl = window.location.origin + WuYu_apiPath;
   const WuYu_systemPrompt = '你是一个有用的助手';
 

@@ -1,6 +1,7 @@
 /* 姓名：吴宇 | 学号：24001010921 | 时间：2026-11-23 | 大模型：腾讯混元 Hy */
 const WuYu_pool = require('../config/WuYu_db');
 const WuYu_response = require('../config/WuYu_response');
+const WuYu_llmConfig = require('../config/WuYu_llm');
 const WuYu_mammoth = require('mammoth');
 const WuYu_jszip = require('jszip');
 const WuYu_pdfParse = require('pdf-parse');
@@ -120,10 +121,10 @@ function WuYu_chunkText(WuYu_text) {
 
 /* 调用硅基流动 embeddings 接口（每批最多 16 条），返回向量数组 */
 async function WuYu_getEmbeddings(WuYu_texts) {
-  const WuYu_apiKey = process.env.SILICONFLOW_API_KEY || '';
-  const WuYu_baseUrl = (process.env.SILICONFLOW_BASE_URL || 'https://api.siliconflow.cn/v1').replace(/\/+$/, '');
-  const WuYu_model = process.env.SILICONFLOW_EMBED_MODEL || 'BAAI/bge-large-zh-v1.5';
-  if (!WuYu_apiKey) { throw new Error('服务器未配置 SILICONFLOW_API_KEY'); }
+  const WuYu_apiKey = WuYu_llmConfig.WuYu_apiKey;
+  const WuYu_baseUrl = WuYu_llmConfig.WuYu_baseUrl;
+  const WuYu_model = WuYu_llmConfig.WuYu_embedModel;
+  if (!WuYu_apiKey) { throw new Error('服务器未配置 LLM_API_KEY'); }
 
   const WuYu_vectors = [];
   for (let WuYu_start = 0; WuYu_start < WuYu_texts.length; WuYu_start += 16) {
@@ -151,11 +152,11 @@ async function WuYu_getEmbeddings(WuYu_texts) {
   return WuYu_vectors;
 }
 
-/* 调用硅基流动 chat 接口（与 /api/chat 同款逻辑） */
+/* 调用硅基流动 chat 接口（与 /api/ai/chat 同款逻辑） */
 async function WuYu_callChatModel(WuYu_requestBody) {
-  const WuYu_apiKey = process.env.SILICONFLOW_API_KEY || '';
-  const WuYu_baseUrl = (process.env.SILICONFLOW_BASE_URL || 'https://api.siliconflow.cn/v1').replace(/\/+$/, '');
-  if (!WuYu_apiKey) { throw new Error('服务器未配置 SILICONFLOW_API_KEY'); }
+  const WuYu_apiKey = WuYu_llmConfig.WuYu_apiKey;
+  const WuYu_baseUrl = WuYu_llmConfig.WuYu_baseUrl;
+  if (!WuYu_apiKey) { throw new Error('服务器未配置 LLM_API_KEY'); }
 
   const WuYu_res = await fetch(WuYu_baseUrl + '/chat/completions', {
     method: 'POST',
@@ -220,7 +221,7 @@ async function WuYu_uploadFile(WuYu_req, WuYu_res) {
 
   let WuYu_vectors = [];
   try {
-    console.log('[WuYu_kb_upload] 发送给向量化模型的数据: { model: "' + (process.env.SILICONFLOW_EMBED_MODEL || 'BAAI/bge-large-zh-v1.5') + '", input: [' + WuYu_chunks.length + ' 个文本块], stream: false }');
+    console.log('[WuYu_kb_upload] 发送给向量化模型的数据: { model: "' + WuYu_llmConfig.WuYu_embedModel + '", input: [' + WuYu_chunks.length + ' 个文本块], stream: false }');
     WuYu_vectors = await WuYu_getEmbeddings(WuYu_chunks);
     console.log('[WuYu_kb_upload] 从向量化模型接收到的数据: ' + WuYu_vectors.length + ' 个向量，维度 ' + (WuYu_vectors[0] ? WuYu_vectors[0].length : 0));
   } catch (WuYu_error) {
@@ -359,7 +360,7 @@ async function WuYu_askQuestion(WuYu_req, WuYu_res) {
   }).join('\n\n');
 
   const WuYu_requestBody = {
-    model: process.env.SILICONFLOW_MODEL || 'deepseek-ai/DeepSeek-V4-Flash',
+    model: WuYu_llmConfig.WuYu_model,
     messages: [
       { role: 'system', content: '你是知识库智能客服助手。请仅根据【参考资料】回答用户问题，不要编造资料之外的内容；若参考资料与问题无关，请直接回答“知识库中暂无相关信息”。回答用中文，简洁准确。' },
       { role: 'user', content: '【参考资料】\n' + WuYu_reference + '\n\n【用户问题】\n' + WuYu_question }

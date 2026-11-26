@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- 姓名：吴宇 | 学号：24001010921 | 时间：2026-11-19 | 大模型：腾讯混元 Hy -->
+<!-- 姓名：吴宇 | 学号：24001010921 | 时间：2026-11-26 | 大模型：腾讯混元 Hy -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>科技资讯门户 · 项目展示 | 吴宇</title>
+<title>科技资讯门户 · LLM 应用设计项目展示 | 吴宇</title>
 <style>
-/* 姓名：吴宇 | 学号：24001010921 | 时间：2026-11-19 | 大模型：腾讯混元 Hy */
+/* 姓名：吴宇 | 学号：24001010921 | 时间：2026-11-26 | 大模型：腾讯混元 Hy */
 /* 说明：本页为 GitHub Pages 静态展示页，全部样式内联，不引用任何外部资源、不调用后端接口 */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -75,54 +75,66 @@ body {
 <div class="WuYu_wrap">
 
   <header class="WuYu_hero">
-    <span class="WuYu_tag">高级网页设计 · 全栈项目实战 · GitHub Pages 展示页</span>
+    <span class="WuYu_tag">高级网页设计I · LLM 应用设计 · GitHub Pages 展示页</span>
     <h1 class="WuYu_title">科技资讯<span class="WuYu_accent">门户</span></h1>
-    <p class="WuYu_sub">基于 Vibe Coding 的全栈项目 · 原生前端 + Node.js / Express + MySQL</p>
+    <p class="WuYu_sub">Vibe Coding 全栈项目 · 原生前端 + Node.js / Express + MySQL 8.0 + 硅基流动 LLM API</p>
   </header>
 
   <section class="WuYu_meta">
     <div class="WuYu_metaCard"><span class="WuYu_metaLabel">姓名</span><span class="WuYu_metaValue">吴宇</span></div>
     <div class="WuYu_metaCard"><span class="WuYu_metaLabel">学号</span><span class="WuYu_metaValue">24001010921</span></div>
     <div class="WuYu_metaCard"><span class="WuYu_metaLabel">项目类别</span><span class="WuYu_metaValue">自选</span></div>
+    <div class="WuYu_metaCard"><span class="WuYu_metaLabel">AI 方向</span><span class="WuYu_metaValue">RAG + 多轮聊天</span></div>
     <div class="WuYu_metaCard"><span class="WuYu_metaLabel">后端端口</span><span class="WuYu_metaValue">8325</span></div>
   </section>
 
   <section class="WuYu_card">
-    <h2>项目已完成内容（7 个阶段）</h2>
+    <h2>项目已完成内容（全栈 7 阶段 + LLM 应用 3 阶段）</h2>
     <ol class="WuYu_steps">
-      <li>环境准备：<strong>Node.js 26</strong> + MySQL 8.0 + Git</li>
-      <li>创建项目并在根目录建立规则文件 <strong>AGENTS.md</strong></li>
+      <li>环境准备：<strong>Node.js 26</strong> + MySQL 8.0 + Git + 硅基流动 API Key</li>
+      <li>创建项目并在根目录建立规则文件 <strong>AGENTS.md</strong>，采用 <strong>WuYu_</strong> 命名前缀</li>
       <li>初始化项目：前后端目录骨架、依赖安装、canvas 动画首页、readme.md、git 首次提交</li>
       <li>创建 <strong>启动项目.bat</strong>，一键启动后端并访问 http://localhost:8325</li>
       <li>完成 <strong>database.html</strong> 数据库连接测试页，成功与失败均有提示</li>
       <li>完成 <strong>科技新闻列表</strong>：WuYu_news 表 8 条数据 + 接口 + 页面</li>
-      <li>完成 <strong>图文列表</strong>：WuYu_gallery 表 8 条数据 + 本地 SVG 配图 + 接口 + 页面</li>
+      <li>完成 <strong>图文列表</strong>：WuYu_gallery 表 8 条数据 + 8 张本地 SVG + 接口 + 页面</li>
+      <li>封装 <strong>GitHub Skill 仓库</strong>（SKILL.md）并用 <strong>GitHub Pages</strong> 发布在线展示页</li>
+      <li>完成 <strong>AI 聊天页 chat.html</strong>：/api/ai/chat 多轮上下文代理，浏览器与 Node 控制台打印发送/接收数据</li>
+      <li>完成 <strong>知识库 RAG 页 knowledge.html</strong>：doc/docx/ppt/pptx/pdf/txt 上传解析、向量化入库、Top-3 检索问答与引用来源</li>
     </ol>
   </section>
 
   <div class="WuYu_grid2">
     <section class="WuYu_card">
-      <h2>后端接口（统一前缀 /api/）</h2>
+      <h2>后端接口（统一前缀 /api/，共 9 个）</h2>
       <ul class="WuYu_list">
+        <li><span class="WuYu_method">POST</span> /api/ai/chat · 多轮对话代理（标准路径）</li>
+        <li><span class="WuYu_method">POST</span> /api/chat · 等价兼容路径</li>
+        <li><span class="WuYu_method">POST</span> /api/kb/upload · 知识库文件上传</li>
+        <li><span class="WuYu_method">GET</span> /api/kb/list · 知识库文件列表</li>
+        <li><span class="WuYu_method">POST</span> /api/kb/delete · 删除文件及分块</li>
+        <li><span class="WuYu_method">POST</span> /api/kb/chat · RAG 问答</li>
         <li><span class="WuYu_method">POST</span> /api/db/test · 数据库连接测试</li>
-        <li><span class="WuYu_method">GET</span> /api/news · 科技新闻列表（8 条）</li>
+        <li><span class="WuYu_method">GET</span> /api/news · 科技新闻（8 条）</li>
         <li><span class="WuYu_method">GET</span> /api/gallery · 图文列表（8 条）</li>
       </ul>
       <span class="WuYu_code">{ "code": 0, "msg": "提示信息", "data": {...} }</span>
-      <p style="font-size:14px;color:#c7d7ff">code=0 表示成功，非 0 表示失败。</p>
+      <p style="font-size:14px;color:#c7d7ff">code=0 成功，非 0 失败；全部接口支持跨域。</p>
     </section>
 
     <section class="WuYu_card">
-      <h2>本地运行方式</h2>
+      <h2>本地运行与模型</h2>
       <p style="font-size:14.5px;color:#d3e2ff">双击根目录 <strong>启动项目.bat</strong>，后端以 express.static 托管 frontend 目录并监听 8325 端口。</p>
       <span class="WuYu_code">http://localhost:8325</span>
-      <p style="font-size:14px;color:#c7d7ff">首页导航可进入数据库测试、科技新闻列表、图文列表三个页面。</p>
-      <span class="WuYu_code">MySQL: root / WuYu_portal / utf8mb4</span>
+      <p style="font-size:14px;color:#c7d7ff">首页 5 个导航入口：数据库测试、科技新闻、图文列表、AI 聊天、知识库 RAG。</p>
+      <span class="WuYu_code">LLM: deepseek-ai/DeepSeek-V4-Flash</span>
+      <span class="WuYu_code">Embedding: BAAI/bge-large-zh-v1.5</span>
+      <p style="font-size:14px;color:#c7d7ff">API Key 只存服务端 backend/.env（已 gitignore），前端不接触密钥。</p>
     </section>
   </div>
 
   <section class="WuYu_note">
-    <strong>说明：</strong>GitHub Pages 只能托管静态文件，无法运行 Node.js 与 MySQL 后端。本页是纯静态项目展示，不调用任何接口；新闻、图文与数据库连接等完整功能，请在本地运行 <strong>启动项目.bat</strong> 后访问。数据库重建 SQL 见仓库 <strong>backend/Cheney_database.md</strong>。
+    <strong>说明：</strong>GitHub Pages 只能托管静态文件，无法运行 Node.js 与 MySQL 后端。本页是纯静态项目展示，不调用任何接口；聊天、RAG 问答与数据库测试等完整功能，请在本地运行 <strong>启动项目.bat</strong> 后访问。数据库重建 SQL 与完整接口示例见仓库 <strong>backend/yuan_database.md</strong> 与 <strong>backend/yuan_interface.md</strong>。
   </section>
 
   <footer class="WuYu_footer">吴宇 · 24001010921 · 大模型：腾讯混元 Hy · 科技资讯门户（自选）</footer>

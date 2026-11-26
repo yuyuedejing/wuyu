@@ -122,3 +122,21 @@
 - 控制台输出：问答时前端 `console.log` 打印 `WuYu_sentToModel` / `WuYu_receivedFromModel`，后端 Node 控制台同步打印（教师要求）；上传时后端打印向量化收发统计。
 - 构建 2 个知识库文件：`kb_samples/WuYu_kb_product_faq.docx`（项目客服手册，python zipfile 手写 OOXML 生成，1430 字 5 块）与 `kb_samples/WuYu_kb_campus_service.txt`（云屿智能家居客服知识库，831 字 3 块），生成脚本 `kb_samples/WuYu_make_kb_files.py` 保留。
 - 实测：docx/txt 上传入库成功；问台灯故障命中 txt 片段（Top 相似度 0.7339）回答准确；问项目端口命中 docx 片段（0.7394）回答"8325 + MySQL80"正确；问库外内容正确回复"知识库中暂无相关信息"；删除接口事务清理分块成功。
+
+---
+
+## 记录 11 · 时间：2026-11-26 14:02 | 大模型名称：腾讯混元 Hy
+
+**提示词全文（阶段 10 · 完成剩余任务）：**
+
+> @"C:/Users/yydj/Desktop/LLM应用设计-实验指导书.docx" @"C:/Users/yydj/Desktop/LLM应用设计-项目报告.doc" 完成剩余任务
+
+**执行结果（追加记录）：**
+
+- 解析两份文档，明确剩余任务 = 实验指导书课后 4 项 + 项目报告填写 + 规范差异补齐 + 源码/报告按"学号-姓名"命名提交。
+- 按指导书规范把 `backend/.env` 的 LLM 变量名改为 `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL` / `LLM_EMBED_MODEL`；新建 `backend/config/WuYu_llm.js` 统一读取并兼容早期 `SILICONFLOW_*`，两个控制器改为引用配置模块，不再直接读 `process.env`。
+- 在 `backend/routes/WuYu_api.js` 新增 `POST /api/ai/chat`（指导书标准路径，与 `/api/chat` 共用 `WuYu_chatController.WuYu_chat`）；`frontend/js/WuYu_chat.js`、`chat.html`、`index.html` 同步切换到该路径。
+- 新建指导书点名记录文件 `yuanlei_prompt.md`、`backend/yuan_interface.md`、`backend/yuan_database.md`；本次同时向 `Cheney_*` 三份文件追加记录，两套命名并存。
+- 重写 `readme.md`：补齐环境要求、启动步骤、`.env` 配置项表、功能清单、9 个接口清单、四层架构数据流、数据库重建、提交材料与安全说明。
+- 真实调用硅基流动完成 4 组提示词/模型对比实测，形成 `WuYu_prompt_optimization.md`（≥100 字优化说明）：朴素提示词 1575 tokens / 32.77s 且编造内容，结构化提示词 259 tokens / 1.42s 且答案可溯源。
+- 填写项目报告另存 `24001010921-吴宇.doc`；打包 `24001010921-吴宇.zip`；端到端验收后提交并推送 GitHub。

@@ -106,4 +106,16 @@ CREATE TABLE IF NOT EXISTS WuYu_kb_chunks (
 
 ---
 
+## 第 7 次执行 · 2026-11-26 14:10 · 规范化整理（无 DDL 变更）
+
+本次实验课后整理**未新增、未修改、未删除任何表结构或数据**，仅做以下与数据库无关的改动，故无 SQL 代码块：
+
+- `backend/.env` 的 LLM 变量名改为指导书标准的 `LLM_*`；
+- 新增 `backend/config/WuYu_llm.js` 配置模块与 `POST /api/ai/chat` 别名路由；
+- 新建 `backend/yuan_interface.md`、`backend/yuan_database.md` 记录文件，内容为本文件与 `Cheney_interface.md` 的完整镜像。
+
+数据库现状仍为第 1~6 次执行的结果：`WuYu_news`（8 条）、`WuYu_gallery`（8 条）、`WuYu_kb_files`、`WuYu_kb_chunks`。
+
+---
+
 > 重建方式：按顺序执行以上 6 个 SQL 代码块即可（本机已用同一份 SQL 实际执行验证）。
