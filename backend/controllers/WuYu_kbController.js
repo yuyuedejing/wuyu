@@ -139,7 +139,7 @@ async function WuYu_getEmbeddings(WuYu_texts) {
         'Authorization': 'Bearer ' + WuYu_apiKey
       },
       body: JSON.stringify({ model: WuYu_model, input: WuYu_batch }),
-      signal: AbortSignal.timeout(60000)
+      signal: AbortSignal.timeout(300000)
     });
     const WuYu_json = await WuYu_res.json();
     if (!WuYu_res.ok) {

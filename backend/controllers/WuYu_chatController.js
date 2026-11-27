@@ -37,7 +37,8 @@ async function WuYu_chat(WuYu_req, WuYu_res) {
   console.log('[WuYu_chat] 发送给大模型的数据:', JSON.stringify(WuYu_requestBody));
 
   const WuYu_abort = new AbortController();
-  const WuYu_timer = setTimeout(function () { WuYu_abort.abort(); }, 60000);
+  /* 推理模型（DeepSeek-V4-Flash）会先生成思考内容再回答，复杂问题可能超过 60 秒，放宽到 300 秒 */
+  const WuYu_timer = setTimeout(function () { WuYu_abort.abort(); }, 300000);
 
   try {
     const WuYu_apiRes = await fetch(WuYu_baseUrl + '/chat/completions', {
@@ -80,7 +81,7 @@ async function WuYu_chat(WuYu_req, WuYu_res) {
     clearTimeout(WuYu_timer);
     const WuYu_isTimeout = WuYu_error && WuYu_error.name === 'AbortError';
     console.error('[WuYu_chat] 请求大模型异常:', WuYu_error);
-    return WuYu_response.WuYu_sendFail(WuYu_res, WuYu_isTimeout ? '请求大模型超时（60 秒）' : '请求大模型异常：' + WuYu_error.message, 1);
+    return WuYu_response.WuYu_sendFail(WuYu_res, WuYu_isTimeout ? '请求大模型超时（300 秒）' : '请求大模型异常：' + WuYu_error.message, 1);
   }
 }
 
