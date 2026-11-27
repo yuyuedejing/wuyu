@@ -19,6 +19,8 @@
   WuYu_urlLink.textContent = 'POST ' + WuYu_apiUrl;
 
   let WuYu_messages = [{ role: 'system', content: WuYu_systemPrompt }];
+  let WuYu_roundCounter = 0;   /* 已完成的对话轮次（用于页面 JSON 框标注） */
+  let WuYu_isFirstRound = true; /* 是否为第一轮（第一轮覆盖占位文本，之后追加） */
   let WuYu_sending = false;
 
   function WuYu_escapeHtml(WuYu_text) {
@@ -83,9 +85,24 @@
       WuYu_messages.push({ role: 'assistant', content: WuYu_data.WuYu_reply || '' });
       WuYu_renderMessages();
 
-      WuYu_sentJsonBox.textContent = JSON.stringify(WuYu_data.WuYu_sentToModel, null, 2);
-      WuYu_recvJsonBox.textContent = JSON.stringify(WuYu_data.WuYu_receivedFromModel, null, 2);
-      WuYu_chatStatus.textContent = '对话成功（模型：' + (WuYu_data.WuYu_model || 'unknown') + '）';
+      /* 页面 JSON 框改为追加式：每轮对话累加显示并标注轮次，不清空上一轮（控制台同样保留全部轮次） */
+      WuYu_roundCounter = WuYu_roundCounter + 1;
+      const WuYu_sentText = JSON.stringify(WuYu_data.WuYu_sentToModel, null, 2);
+      const WuYu_recvText = JSON.stringify(WuYu_data.WuYu_receivedFromModel, null, 2);
+      const WuYu_sentMark = '【第 ' + WuYu_roundCounter + ' 轮 · 发送给大模型的数据】\n';
+      const WuYu_recvMark = '【第 ' + WuYu_roundCounter + ' 轮 · 从大模型接收到的数据】\n';
+      if (WuYu_isFirstRound) {
+        WuYu_isFirstRound = false;
+        WuYu_sentJsonBox.textContent = WuYu_sentMark + WuYu_sentText;
+        WuYu_recvJsonBox.textContent = WuYu_recvMark + WuYu_recvText;
+      } else {
+        WuYu_sentJsonBox.textContent = WuYu_sentJsonBox.textContent + '\n\n' + WuYu_sentMark + WuYu_sentText;
+        WuYu_recvJsonBox.textContent = WuYu_recvJsonBox.textContent + '\n\n' + WuYu_recvMark + WuYu_recvText;
+      }
+      /* 自动滚动到最新一轮 */
+      WuYu_sentJsonBox.scrollTop = WuYu_sentJsonBox.scrollHeight;
+      WuYu_recvJsonBox.scrollTop = WuYu_recvJsonBox.scrollHeight;
+      WuYu_chatStatus.textContent = '对话成功（第 ' + WuYu_roundCounter + ' 轮，模型：' + (WuYu_data.WuYu_model || 'unknown') + '）';
       WuYu_chatStatus.className = 'WuYu_chatStatus WuYu_chatOk';
     } catch (WuYu_error) {
       console.error('[WuYu_chat] 请求异常:', WuYu_error);
@@ -112,6 +129,8 @@
 
   WuYu_clearBtn.addEventListener('click', function () {
     WuYu_messages = [{ role: 'system', content: WuYu_systemPrompt }];
+    WuYu_roundCounter = 0;
+    WuYu_isFirstRound = true;
     WuYu_renderMessages();
     WuYu_sentJsonBox.textContent = '（暂无，发送消息后显示）';
     WuYu_recvJsonBox.textContent = '（暂无，发送消息后显示）';
